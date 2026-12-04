@@ -27,10 +27,10 @@ FLUIDS = (
 )
 
 SIMULATION = (
-    "- Simulation: use the 24 report steps as time steps without adaptive "
-    "substepping (`timesteps = :none` in `simulate_reservoir`, so a step is only "
-    "cut if Newton fails to converge), JutulDarcy's default nonlinear tolerances, "
-    "and at most 50 Newton iterations per step (`max_nonlinear_iterations = 50`).\n"
+    "- Simulation: use `simulate_reservoir` with `timesteps = :none` and "
+    "`max_nonlinear_iterations = 50`, and leave all other settings at JutulDarcy's "
+    "defaults, including the nonlinear tolerances and the initial time step "
+    "(`initial_dt`).\n"
 )
 
 # The same settings as Julia keyword arguments, for the provided setup scripts.

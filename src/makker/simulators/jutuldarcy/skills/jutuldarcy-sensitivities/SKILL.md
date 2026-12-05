@@ -40,19 +40,22 @@ perforated cells are then partial derivatives, while a perturbed simulation
 that rebuilds the case gives the total derivative. There are two ways to
 include the well-index term:
 
-- Add it afterwards. The lower-level `Jutul.solve_adjoint_sensitivities`
-  returns `dJ/dWI` per well under `:WellIndices`, and the well indices are in
-  the case parameters. A Peaceman well index is proportional to `K`, so the
-  term in perforated cell `c` is `WI_c * dJ/dWI_c`. Map each perforation to
-  its cell.
+- Add it afterwards. `Jutul.solve_adjoint_sensitivities(case, result.result,
+  objective)`, with `result` from `simulate_reservoir`, returns one entry per
+  model keyed by name. For a well, `dJ/dWI` per perforation is under
+  `:WellIndices`, and the well indices are in
+  `case.parameters[well][:WellIndices]`. A Peaceman well index is proportional
+  to `K`, so the term in perforated cell `c` is `WI_c * dJ/dWI_c`. Map each
+  perforation to its cell and check that the counts match.
 - Differentiate through a setup function that builds the case from the
   permeability, using the optimization interface (`Jutul.DictParameters`,
   `free_optimization_parameter!`, `JutulDarcy.parameters_gradient_reservoir`).
   Well indices left at their defaults are then computed from the permeability,
   so the gradient includes the term directly.
 
-The two routes should agree, so one can check the other. If the term is not
-included, say clearly that the well indices are held fixed.
+The two routes should agree, so one can check the other. Include the term
+unless neither route works. In that case, say clearly that the well indices
+are held fixed, and do not call the gradient validated.
 
 Check the length, finiteness and range of the gradient, and keep the mapping
 from entries to cells.
